@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-222811-1215-StrictOrderQuasisymmetricFunctionsDistinguishTreePosets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "69a5125ee0c162b37a3e6c89096005d9ecdec514687e27e59d3d670b98828da4",
+      "source": {
+        "revision": "e932360876b23a5f8faf06c819cc4b703328a8f3",
+        "path": "README.md",
+        "sha256": "250bf880a1fc18e725052c0d7e934bb9952a4ba42afe71331288ba7fa627b1a4",
+        "authors": [
+          "Takahiro Hasebe",
+          "Shuhei Tsujie"
+        ],
+        "locator": "Problem Six dot One of Hasebe and Tsujie, as restated in Section One, Conjecture One dot Two, on printed page 596 of Aval, Djenabou, and McNamara. Definition Two dot Three and Equation Three on printed pages 598 and 599 specify the strict enumerator.",
+        "prior_credit": "Hasebe and Tsujie posed the question and proved the case of rooted tree posets. Aval, Djenabou, and McNamara restated the question as a conjecture in the strict setting and reported checking all tree posets with at most eleven elements."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $P$ and $Q$ be finite posets whose undirected Hasse graphs are trees. For each finitely supported function $m\\colon\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{\\ge 0}$, let $c_P(m)$ count the strictly order-preserving maps $f\\colon P\\to\\mathbb{Z}_{>0}$ such that $|f^{-1}(i)|=m(i)$ for every positive integer $i$. Define $c_Q(m)$ in the same way. Prove that if $c_P(m)=c_Q(m)$ for every such $m$, then $P$ and $Q$ are isomorphic as posets.",
+          "title": "Strict order quasisymmetric functions distinguish tree posets",
+          "value": "The conjecture asks whether the full strict order quasisymmetric function determines the order of a finite tree poset. A proof would also imply that chromatic quasisymmetric functions distinguish directed trees, through their coefficients of highest degree in the ascent variable."
+        },
+        "zh": {
+          "statement": "设 $P$ 和 $Q$ 为有限偏序集，且各自的无向哈斯图均为树。对每个有限支撑函数 $m\\colon\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{\\ge 0}$，记 $c_P(m)$ 为满足对每个正整数 $i$ 都有 $|f^{-1}(i)|=m(i)$ 的严格保序映射 $f\\colon P\\to\\mathbb{Z}_{>0}$ 的个数。同样定义 $c_Q(m)$。证明若对每个这样的 $m$ 都有 $c_P(m)=c_Q(m)$，则 $P$ 与 $Q$ 作为偏序集同构。",
+          "title": "严格保序拟对称函数区分树形偏序集",
+          "value": "这个猜想问完整的严格偏序分拆枚举函数能否确定有限树形偏序集的偏序结构。证明还可通过上升指标变量的最高次系数，推出染色拟对称函数能够区分有向树。"
+        }
+      }
+    }
+  }
 }
