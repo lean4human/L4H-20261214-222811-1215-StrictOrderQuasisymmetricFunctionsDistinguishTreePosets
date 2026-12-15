@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite binders admit a carrier of size one and leave the connected tree requirement to the graph premises.",
+      "clause": "finite-posets",
+      "conclusion": "Transport along a relabeling preserves the cover graph, strict maps and their fiber sizes, and existence of an order isomorphism. The choice of Lean carrier universe therefore represents all finite source posets.",
+      "definitions": "The partial order instances supply the strict comparison used by both the cover and map predicates. Each finite source poset can be relabeled on a finite ordinal with its order transported along the relabeling.",
+      "dependencies": "Mathlib supplies PartialOrder and Finite. The representation argument uses transport along a bijection of finite sets.",
+      "hypotheses": "Finiteness holds for each carrier before any graph or count hypothesis. Equality of carrier sizes is derived from equality of counts if needed, since every realized profile has total size equal to its carrier.",
+      "nonvacuity": "The one-point order supplies an instance of both the finite partial order and tree hypotheses.",
+      "quantifiers": "Target.lean line 23 universally binds two carriers with separate partial orders and finiteness instances. Section 2.2 starts with a poset of a finite number of elements at paper.txt lines 274–276.",
+      "scope_and_credit": "This is the finite setting of section 2.2 and the two-poset comparison in Remark 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a chain of three elements, consecutive elements are adjacent and the two endpoints have an intermediate element. A singleton has no edges.",
+      "clause": "hasse-graph",
+      "conclusion": "At Target.lean lines 8–19, symmetry follows by swapping the two disjuncts and irreflexivity follows since either self-cover would give a strict self-comparison. These are the two repaired proof fields recorded in the earlier review.",
+      "definitions": "The cover predicate agrees with the paper's definition on printed page 598, paper.txt lines 287–288. Section 2.2 identifies those covers with the edges of the Hasse diagram at lines 296–299. Disjoining the two directions gives undirected adjacency.",
+      "dependencies": "Mathlib supplies SimpleGraph and irreflexivity of the strict order. The target constructs adjacency and the two graph field proofs locally.",
+      "hypotheses": "A cover requires a strict comparison and an empty open interval between its endpoints.",
+      "nonvacuity": "A chain of two elements gives one undirected cover edge.",
+      "quantifiers": "Target.lean lines 4–7 test any pair of vertices and exclude every strictly intermediate vertex in the proposed cover direction.",
+      "scope_and_credit": "The cover definition in Definition 2.3's discussion and the tree convention immediately before Conjecture 1.2 specify the graph used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton qualifies. Disconnected forests and cover graphs with a cycle fail the tree condition.",
+      "clause": "tree-hypotheses",
+      "conclusion": "The premises select exactly the tree-poset class named by Conjecture 1.2.",
+      "definitions": "The sentence immediately before Conjecture 1.2 reads “A poset being a tree simply means its Hasse diagram is a tree.” The graph predicate expresses connectedness and acyclicity.",
+      "dependencies": "The Mathlib IsTree predicate is applied to the locally constructed cover graph.",
+      "hypotheses": "Both undirected Hasse graphs satisfy the tree condition. The source introduces the unique-minimum condition separately to define a rooted tree on printed page 596, paper.txt lines 146–147.",
+      "nonvacuity": "The poset with two minima covered by one common maximum has a three-vertex path as its Hasse graph and satisfies the tree premise.",
+      "quantifiers": "Target.lean lines 24–25 require the tree property separately for each of the two cover graphs.",
+      "scope_and_credit": "The general tree class appears in Conjecture 1.2. The paper credits the rooted case to Hasebe and Tsujie and reports a check through eleven elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A profile with total mass different from the domain size gives zero. Zeros between positive entries simply exclude those values. On a singleton a profile prescribing one occurrence of a single positive value gives one map.",
+      "clause": "strict-coefficients",
+      "conclusion": "Nat.card gives the exact number of admissible maps. The maps in the subtype have precisely the monomial contributed by the prescribed profile in Equation (3), so this number is its coefficient.",
+      "definitions": "Definition 2.3 on printed page 598 specifies maps to the positive integers. The all-strict case on printed page 599, paper.txt lines 320–325, requires strict increase on each cover. Every strict comparison in a finite poset lies along a chain of covers, so this is equivalent to strict increase on every strict comparison as required by StrictMono. Equation (3), lines 332–341, weights each map by the monomial whose exponents are its fiber sizes.",
+      "dependencies": "PNat supplies positive integer values, finitely supported functions hold the natural-number multiplicities, and Nat.card counts the finite fibers and finite subtype of maps.",
+      "hypotheses": "Every admissible map takes values in the support of the profile, since an attained value has nonempty fiber. The map subtype is finite because the domain and that support are finite.",
+      "nonvacuity": "A linear extension assigns increasing positive integer ranks along all comparable pairs and realizes a profile. The two incomparable minima of a three-element fork may also receive the same value below the value of their common maximum.",
+      "quantifiers": "For a fixed finite carrier and profile, Target.lean lines 20–22 count functions into the positive integers with the prescribed fiber size at every positive integer, including indices outside the support.",
+      "scope_and_credit": "The computation implements the unlabeled all-strict enumerator obtained from Definition 2.3 and Equation (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Profiles of any finite support are included, even those with gaps or zero coefficients. Positive coefficients for a finite carrier are homogeneous of total degree equal to its number of vertices.",
+      "clause": "coefficient-equality",
+      "conclusion": "Coefficientwise equality is equivalent in both directions to equality of the full strict enumerators in Remark 2.4 on printed page 600, paper.txt lines 390–391.",
+      "definitions": "Each monomial of the countably many variables has a unique finite-support exponent profile. Equation (3) specifies the coefficient at each such monomial by the map weight.",
+      "dependencies": "The equivalence uses uniqueness of monomial exponents and the independent coefficient count established from Equation (3). It requires no representation of quasisymmetric functions in Lean.",
+      "hypotheses": "The premise requires equality at every profile. Every weight contributed by either finite poset occurs among these profiles.",
+      "nonvacuity": "An order isomorphism induces a bijection of strict maps with each fixed profile by precomposition. The premise holds for isomorphic pairs, including distinct copies of a tree poset.",
+      "quantifiers": "Target.lean line 26 compares the two counts at every finitely supported profile on the same positive-integer index set.",
+      "scope_and_credit": "Remark 2.4 distinguishes full equality from equality of support. Section 5.3 states separate principal-specialization conjectures. The full weak enumerator is an equivalent formulation by section 2.2, printed page 600, lines 377–380.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same conclusion applies to singleton or rooted pairs. A three-element chain and a three-element fork illustrate that an isomorphism of the underlying Hasse graphs alone can leave the orders different.",
+      "clause": "order-isomorphism",
+      "conclusion": "The paper gives the same conclusion in Remark 2.4, paper.txt lines 390–391. The English and Chinese statements in the frozen README both conclude isomorphism as posets.",
+      "definitions": "An order isomorphism is a bijection preserving and reflecting the order. Nonempty expresses existence of an inhabitant of the order isomorphism type.",
+      "dependencies": "Mathlib supplies the order isomorphism type, and Lean's Nonempty places the existence claim in Prop.",
+      "hypotheses": "The conclusion uses the two finite tree-poset premises and full equality of the strict enumerators.",
+      "nonvacuity": "Reflexivity gives an order isomorphism when a finite tree poset is paired with itself.",
+      "quantifiers": "For each pair satisfying the premises, Target.lean line 27 asserts existence of an order isomorphism.",
+      "scope_and_credit": "Conjecture 1.2 is the strict formulation of the question attributed to Hasebe and Tsujie. The paper's Question 5.5 compares orientation multisets of two undirected trees and has a different invariant and conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6b553fe28699fd34e8e591ebd2e16910407af74c23ad2322c070fcc8bcff973",
+  "repository": "lean4human/L4H-20261214-222811-1215-StrictOrderQuasisymmetricFunctionsDistinguishTreePosets",
+  "reviewer_operation": "site-review-prjd3rfyVtmp2dqCz8k9JoxijsAJIuO-r6mEwoGRfrY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen paper is Aval, Djenabou, and McNamara, Quasisymmetric functions distinguishing trees, Algebraic Combinatorics 6(3), 2023, pages 595–614, DOI 10.5802/alco.273. Conjecture 1.2 and its tree convention are on printed page 596, paper.txt lines 134–140. Remark 2.4 gives the corresponding implication on printed page 600, lines 390–391. Definition 2.3, the all-strict discussion, and Equation (3) on printed pages 598–599 supply the mapping restriction and the weight of every map. Together these passages account for the finite carriers, both tree hypotheses, every fiber and profile, and the order-isomorphism conclusion. The English and Chinese problem statements at README.md lines 5 and 27 both phrase the conjecture as a proof exercise. The proposal readings express it as the open question named in the paper. The paper itself credits Hasebe and Tsujie through Problem 6.1 at line 140 and identifies their article in reference [12] at lines 1135–1136. The credit here is based on that attribution. The SHA-256 of frozen Target.lean agrees with context.json and the repaired-target digest in prior-review.json. The obsolete rejected digest is the hash of the older target recorded there. All three context URLs name the existing permanent record 1215 with the requested question slug, and both file URLs use the context's source revision. The permanent-number check concerns the supplied existing record. Approval covers static source correspondence.",
+  "source_digest": "f14f3811a738092f23ae9a4011e66038d7501468e503d9ccc32f2e55dab8cdb0",
+  "target_id": "proposition"
+}
