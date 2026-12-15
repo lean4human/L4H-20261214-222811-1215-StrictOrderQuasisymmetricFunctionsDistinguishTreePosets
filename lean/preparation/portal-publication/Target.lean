@@ -5,10 +5,18 @@ def wishpool_target_prop : Prop :=
     let covers (a b : P) : Prop :=
       a < b ∧ ¬ ∃ c : P, a < c ∧ c < b
     { Adj := fun a b => covers a b ∨ covers b a
-      symm := fun _ _ h => h.symm
+      symm := by
+        constructor
+        intro a b adjacent
+        rcases adjacent with cover | cover
+        · exact Or.inr cover
+        · exact Or.inl cover
       loopless := by
-        intro a h
-        rcases h with h | h <;> exact (lt_irrefl a) h.1 }
+        constructor
+        intro a adjacent
+        rcases adjacent with cover | cover
+        · exact (lt_irrefl a) cover.1
+        · exact (lt_irrefl a) cover.1 }
   let strictCoefficient (P : Type) [PartialOrder P] (m : PNat →₀ ℕ) : ℕ :=
     Nat.card {f : P → PNat // StrictMono f ∧
       ∀ i : PNat, Nat.card {p : P // f p = i} = m i}

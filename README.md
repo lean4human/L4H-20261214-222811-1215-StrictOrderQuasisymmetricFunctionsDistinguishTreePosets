@@ -12,6 +12,20 @@ Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara, Quasisymmetr
 
 The undirected Hasse graph joins two elements whenever one covers the other. An element $b$ covers $a$ if $a<b$ and there is no element $c$ with $a<c<b$. The map $f$ is strictly order-preserving if $a<b$ implies $f(a)<f(b)$. The count $c_P(m)$ is the coefficient of $\prod_{i\ge 1}x_i^{m(i)}$ in the strict order quasisymmetric function $\overline{K}_P(\mathbf{x})$.
 
+## Source attribution
+
+Authors: Takahiro Hasebe, Shuhei Tsujie
+
+Location: Problem Six dot One of Hasebe and Tsujie, as restated in Section One, Conjecture One dot Two, on printed page 596 of Aval, Djenabou, and McNamara. Definition Two dot Three and Equation Three on printed pages 598 and 599 specify the strict enumerator.
+
+Hasebe and Tsujie posed the question and proved the case of rooted tree posets. Aval, Djenabou, and McNamara restated the question as a conjecture in the strict setting and reported checking all tree posets with at most eleven elements.
+
+Previous manuscript commit: `e932360876b23a5f8faf06c819cc4b703328a8f3`
+
+## 中文题面
+
+设 $P$ 和 $Q$ 为有限偏序集，且各自的无向哈斯图均为树。对每个有限支撑函数 $m\colon\mathbb{Z}_{>0}\to\mathbb{Z}_{\ge 0}$，记 $c_P(m)$ 为满足对每个正整数 $i$ 都有 $|f^{-1}(i)|=m(i)$ 的严格保序映射 $f\colon P\to\mathbb{Z}_{>0}$ 的个数。同样定义 $c_Q(m)$。证明若对每个这样的 $m$ 都有 $c_P(m)=c_Q(m)$，则 $P$ 与 $Q$ 作为偏序集同构。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
