@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "69a5125ee0c162b37a3e6c89096005d9ecdec514687e27e59d3d670b98828da4",
+      "target_digest": "a3d899b8b95495b261459a192a9a9af4f9ea87daf66fa1c3de6373e68fe1b49d",
       "source": {
-        "revision": "e932360876b23a5f8faf06c819cc4b703328a8f3",
+        "revision": "a0b8fcf83e83cbce20ee1ac9fe28cbb528f057e6",
         "path": "README.md",
-        "sha256": "250bf880a1fc18e725052c0d7e934bb9952a4ba42afe71331288ba7fa627b1a4",
+        "sha256": "f14f3811a738092f23ae9a4011e66038d7501468e503d9ccc32f2e55dab8cdb0",
         "authors": [
           "Takahiro Hasebe",
           "Shuhei Tsujie"
