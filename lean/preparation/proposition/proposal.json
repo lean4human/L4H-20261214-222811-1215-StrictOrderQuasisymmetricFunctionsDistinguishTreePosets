@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P$ and $Q$ be finite posets",
+      "id": "finite-posets",
+      "lean_fragment": "  ∀ (P Q : Type) [PartialOrder P] [PartialOrder Q] [Finite P] [Finite Q],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The undirected Hasse graph joins two elements whenever one covers the other. An element $b$ covers $a$ if $a<b$ and there is no element $c$ with $a<c<b$.",
+      "id": "hasse-graph",
+      "lean_fragment": "  let hasseGraph (P : Type) [PartialOrder P] : SimpleGraph P :=\n    let covers (a b : P) : Prop :=\n      a < b ∧ ¬ ∃ c : P, a < c ∧ c < b\n    { Adj := fun a b => covers a b ∨ covers b a\n      symm := by\n        constructor\n        intro a b adjacent\n        rcases adjacent with cover | cover\n        · exact Or.inr cover\n        · exact Or.inl cover\n      loopless := by\n        constructor\n        intro a adjacent\n        rcases adjacent with cover | cover\n        · exact (lt_irrefl a) cover.1\n        · exact (lt_irrefl a) cover.1 }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P$ and $Q$ be finite posets whose undirected Hasse graphs are trees.",
+      "id": "tree-hypotheses",
+      "lean_fragment": "    (hasseGraph P).IsTree →\n    (hasseGraph Q).IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each finitely supported function $m\\colon\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{\\ge 0}$, let $c_P(m)$ count the strictly order-preserving maps $f\\colon P\\to\\mathbb{Z}_{>0}$ such that $|f^{-1}(i)|=m(i)$ for every positive integer $i$. Define $c_Q(m)$ in the same way.",
+      "id": "strict-coefficients",
+      "lean_fragment": "  let strictCoefficient (P : Type) [PartialOrder P] (m : PNat →₀ ℕ) : ℕ :=\n    Nat.card {f : P → PNat // StrictMono f ∧\n      ∀ i : PNat, Nat.card {p : P // f p = i} = m i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $c_P(m)=c_Q(m)$ for every such $m$",
+      "id": "coefficient-equality",
+      "lean_fragment": "    (∀ m : PNat →₀ ℕ, strictCoefficient P m = strictCoefficient Q m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then $P$ and $Q$ are isomorphic as posets.",
+      "id": "order-isomorphism",
+      "lean_fragment": "    Nonempty (P ≃o Q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a0b8fcf83e83cbce20ee1ac9fe28cbb528f057e6",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether two finite posets with tree-shaped Hasse graphs are isomorphic whenever, for every multiplicity profile, they have equally many strictly order-preserving maps into the positive integers.",
+      "credit": "Takahiro Hasebe and Shuhei Tsujie posed the question and proved the rooted tree case. Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara restated it as a conjecture for the strict enumerator and reported verifying it through eleven elements.",
+      "motivation": "The cover relations of a poset can point in different directions even when its Hasse graph is a tree. Counting strictly order-preserving maps by how often each value occurs gives a way to ask whether those counts determine the order.",
+      "statement": "Let $P$ and $Q$ be finite posets whose undirected Hasse graphs are trees. For each finitely supported function $m\\colon\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{\\ge 0}$, let $c_P(m)$ count the strictly order-preserving maps $f\\colon P\\to\\mathbb{Z}_{>0}$ such that $|f^{-1}(i)|=m(i)$ for every positive integer $i$. Define $c_Q(m)$ in the same way. Prove that if $c_P(m)=c_Q(m)$ for every such $m$, then $P$ and $Q$ are isomorphic as posets.",
+      "title": "Strict order quasisymmetric functions distinguish tree posets"
+    },
+    "zh": {
+      "contribution": "题目问，若两个无向哈斯图均为树的有限偏序集，在每种取值重数分布下都有同样多的到正整数集的严格保序映射，那么它们是否必定作为偏序集同构。",
+      "credit": "Takahiro Hasebe 和 Shuhei Tsujie 提出了这个问题，并证明了有根树偏序集的情形。Jean-Christophe Aval、Karimatou Djenabou 和 Peter R. W. McNamara 将其重述为关于严格枚举函数的猜想，并报告已检验元素数不超过十一的情形。",
+      "motivation": "即使无向哈斯图是一棵树，偏序的覆盖关系仍可以有不同的方向。将严格保序映射按各个取值的重数分类计数，可以据此研究这些计数能否确定原来的偏序关系。",
+      "statement": "设 $P$ 和 $Q$ 为有限偏序集，且各自的无向哈斯图均为树。对每个有限支撑函数 $m\\colon\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{\\ge 0}$，记 $c_P(m)$ 为满足对每个正整数 $i$ 都有 $|f^{-1}(i)|=m(i)$ 的严格保序映射 $f\\colon P\\to\\mathbb{Z}_{>0}$ 的个数。同样定义 $c_Q(m)$。证明若对每个这样的 $m$ 都有 $c_P(m)=c_Q(m)$，则 $P$ 与 $Q$ 作为偏序集同构。",
+      "title": "严格保序拟对称函数区分树形偏序集"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-222811-1215-StrictOrderQuasisymmetricFunctionsDistinguishTreePosets",
+  "review_scope": {
+    "boundary_cases": "The tree condition admits singletons and multiple minimal elements. The coefficient count includes profiles with gaps and gives zero for profiles of the wrong total size.",
+    "correspondence": {
+      "conclusion": "There exists an order isomorphism between the two posets.",
+      "correspondence": "The target forms each cover graph and each strict-map count directly. Its universal equality of counts expresses equality of the full strict order quasisymmetric functions.",
+      "definitions": "For $R\\in\\{P,Q\\}$ and $m\\colon\\mathbb Z_{>0}\\to\\mathbb Z_{\\ge 0}$ of finite support, the coefficient is $c_R(m)=[\\prod_{i\\ge 1}x_i^{m(i)}]\\,\\overline{K}_R(\\mathbf{x})$. It counts strict maps whose fiber over each positive integer has the specified size. The undirected Hasse graph has one edge for each cover.",
+      "hypotheses": "Both orders are finite, both cover graphs are trees, and the two counts agree for every finitely supported profile.",
+      "reviewer": "site-review-prjd3rfyVtmp2dqCz8k9JoxijsAJIuO-r6mEwoGRfrY",
+      "scope": "The question concerns every finite tree poset and uses the full strict enumerator. The rooted tree result and the check through eleven elements are cases of this scope.",
+      "source_statement": "Aval, Djenabou, and McNamara state Conjecture 1.2 on printed page 596 and give its implication form in Remark 2.4 on printed page 600. For finite posets $P$ and $Q$ whose undirected Hasse graphs are trees, if $\\overline{K}_P(\\mathbf{x})=\\overline{K}_Q(\\mathbf{x})$, then $P$ and $Q$ are isomorphic as posets."
+    },
+    "dependencies": "The target imports Mathlib for finite cardinalities, partial orders, positive naturals, finitely supported functions, simple graphs, and order isomorphisms. The cover graph and coefficient count are defined inside the target.",
+    "domains": "The carriers are finite partially ordered types. Values are positive integers and fiber sizes are nonnegative integers. Profiles have finite support on the positive integers.",
+    "nonvacuity": "A singleton is a tree poset. A finite poset admits a strictly order-preserving map via a linear extension, which supplies a profile with positive count.",
+    "preparer": "site-publication-a0b8fcf83e83cbce20ee1ac9fe28cbb528f057e6",
+    "reviewer": "site-review-prjd3rfyVtmp2dqCz8k9JoxijsAJIuO-r6mEwoGRfrY",
+    "source_sha256": "f14f3811a738092f23ae9a4011e66038d7501468e503d9ccc32f2e55dab8cdb0",
+    "target_digest": "a3d899b8b95495b261459a192a9a9af4f9ea87daf66fa1c3de6373e68fe1b49d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Takahiro Hasebe",
+      "Shuhei Tsujie"
+    ],
+    "locator": "Problem Six dot One of Hasebe and Tsujie, as restated in Section One, Conjecture One dot Two, on printed page 596 of Aval, Djenabou, and McNamara. Definition Two dot Three and Equation Three on printed pages 598 and 599 specify the strict enumerator.",
+    "path": "README.md",
+    "prior_credit": "Hasebe and Tsujie posed the question and proved the case of rooted tree posets. Aval, Djenabou, and McNamara restated the question as a conjecture in the strict setting and reported checking all tree posets with at most eleven elements.",
+    "revision": "a0b8fcf83e83cbce20ee1ac9fe28cbb528f057e6",
+    "sha256": "f14f3811a738092f23ae9a4011e66038d7501468e503d9ccc32f2e55dab8cdb0"
+  },
+  "source_digest": "f14f3811a738092f23ae9a4011e66038d7501468e503d9ccc32f2e55dab8cdb0",
+  "sources": {
+    "README.md": {
+      "sha256": "f14f3811a738092f23ae9a4011e66038d7501468e503d9ccc32f2e55dab8cdb0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hasseGraph (P : Type) [PartialOrder P] : SimpleGraph P :=\n    let covers (a b : P) : Prop :=\n      a < b ∧ ¬ ∃ c : P, a < c ∧ c < b\n    { Adj := fun a b => covers a b ∨ covers b a\n      symm := by\n        constructor\n        intro a b adjacent\n        rcases adjacent with cover | cover\n        · exact Or.inr cover\n        · exact Or.inl cover\n      loopless := by\n        constructor\n        intro a adjacent\n        rcases adjacent with cover | cover\n        · exact (lt_irrefl a) cover.1\n        · exact (lt_irrefl a) cover.1 }\n  let strictCoefficient (P : Type) [PartialOrder P] (m : PNat →₀ ℕ) : ℕ :=\n    Nat.card {f : P → PNat // StrictMono f ∧\n      ∀ i : PNat, Nat.card {p : P // f p = i} = m i}\n  ∀ (P Q : Type) [PartialOrder P] [PartialOrder Q] [Finite P] [Finite Q],\n    (hasseGraph P).IsTree →\n    (hasseGraph Q).IsTree →\n    (∀ m : PNat →₀ ℕ, strictCoefficient P m = strictCoefficient Q m) →\n    Nonempty (P ≃o Q)\n",
+    "state": "preparing",
+    "target_digest": "a3d899b8b95495b261459a192a9a9af4f9ea87daf66fa1c3de6373e68fe1b49d"
+  },
+  "target_id": "proposition"
+}
