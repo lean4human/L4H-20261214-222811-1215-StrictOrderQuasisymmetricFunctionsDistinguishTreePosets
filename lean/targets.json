@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a3d899b8b95495b261459a192a9a9af4f9ea87daf66fa1c3de6373e68fe1b49d",
-      "source": {
-        "revision": "a0b8fcf83e83cbce20ee1ac9fe28cbb528f057e6",
-        "path": "README.md",
-        "sha256": "f14f3811a738092f23ae9a4011e66038d7501468e503d9ccc32f2e55dab8cdb0",
-        "authors": [
-          "Takahiro Hasebe",
-          "Shuhei Tsujie"
-        ],
-        "locator": "Problem Six dot One of Hasebe and Tsujie, as restated in Section One, Conjecture One dot Two, on printed page 596 of Aval, Djenabou, and McNamara. Definition Two dot Three and Equation Three on printed pages 598 and 599 specify the strict enumerator.",
-        "prior_credit": "Hasebe and Tsujie posed the question and proved the case of rooted tree posets. Aval, Djenabou, and McNamara restated the question as a conjecture in the strict setting and reported checking all tree posets with at most eleven elements."
-      },
       "reading": {
         "en": {
           "statement": "Let $P$ and $Q$ be finite posets whose undirected Hasse graphs are trees. For each finitely supported function $m\\colon\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{\\ge 0}$, let $c_P(m)$ count the strictly order-preserving maps $f\\colon P\\to\\mathbb{Z}_{>0}$ such that $|f^{-1}(i)|=m(i)$ for every positive integer $i$. Define $c_Q(m)$ in the same way. Prove that if $c_P(m)=c_Q(m)$ for every such $m$, then $P$ and $Q$ are isomorphic as posets.",
@@ -36,7 +23,44 @@
           "title": "严格保序拟对称函数区分树形偏序集",
           "value": "这个猜想问完整的严格偏序分拆枚举函数能否确定有限树形偏序集的偏序结构。证明还可通过上升指标变量的最高次系数，推出染色拟对称函数能够区分有向树。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The tree condition admits singletons and multiple minimal elements. The coefficient count includes profiles with gaps and gives zero for profiles of the wrong total size.",
+        "correspondence": {
+          "conclusion": "There exists an order isomorphism between the two posets.",
+          "correspondence": "The target forms each cover graph and each strict-map count directly. Its universal equality of counts expresses equality of the full strict order quasisymmetric functions.",
+          "definitions": "For $R\\in\\{P,Q\\}$ and $m\\colon\\mathbb Z_{>0}\\to\\mathbb Z_{\\ge 0}$ of finite support, the coefficient is $c_R(m)=[\\prod_{i\\ge 1}x_i^{m(i)}]\\,\\overline{K}_R(\\mathbf{x})$. It counts strict maps whose fiber over each positive integer has the specified size. The undirected Hasse graph has one edge for each cover.",
+          "hypotheses": "Both orders are finite, both cover graphs are trees, and the two counts agree for every finitely supported profile.",
+          "reviewer": "site-review-prjd3rfyVtmp2dqCz8k9JoxijsAJIuO-r6mEwoGRfrY",
+          "scope": "The question concerns every finite tree poset and uses the full strict enumerator. The rooted tree result and the check through eleven elements are cases of this scope.",
+          "source_statement": "Aval, Djenabou, and McNamara state Conjecture 1.2 on printed page 596 and give its implication form in Remark 2.4 on printed page 600. For finite posets $P$ and $Q$ whose undirected Hasse graphs are trees, if $\\overline{K}_P(\\mathbf{x})=\\overline{K}_Q(\\mathbf{x})$, then $P$ and $Q$ are isomorphic as posets."
+        },
+        "dependencies": "The target imports Mathlib for finite cardinalities, partial orders, positive naturals, finitely supported functions, simple graphs, and order isomorphisms. The cover graph and coefficient count are defined inside the target.",
+        "domains": "The carriers are finite partially ordered types. Values are positive integers and fiber sizes are nonnegative integers. Profiles have finite support on the positive integers.",
+        "evidence": {
+          "audit_sha256": "622422ca2740ba5b36086625ffff5b9fd6fbfcc490091be9f2095e3501ddece3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6b553fe28699fd34e8e591ebd2e16910407af74c23ad2322c070fcc8bcff973"
+        },
+        "nonvacuity": "A singleton is a tree poset. A finite poset admits a strictly order-preserving map via a linear extension, which supplies a profile with positive count.",
+        "preparer": "site-publication-a0b8fcf83e83cbce20ee1ac9fe28cbb528f057e6",
+        "reviewer": "site-review-prjd3rfyVtmp2dqCz8k9JoxijsAJIuO-r6mEwoGRfrY",
+        "source_sha256": "f14f3811a738092f23ae9a4011e66038d7501468e503d9ccc32f2e55dab8cdb0",
+        "target_digest": "a3d899b8b95495b261459a192a9a9af4f9ea87daf66fa1c3de6373e68fe1b49d"
+      },
+      "source": {
+        "authors": [
+          "Takahiro Hasebe",
+          "Shuhei Tsujie"
+        ],
+        "locator": "Problem Six dot One of Hasebe and Tsujie, as restated in Section One, Conjecture One dot Two, on printed page 596 of Aval, Djenabou, and McNamara. Definition Two dot Three and Equation Three on printed pages 598 and 599 specify the strict enumerator.",
+        "path": "README.md",
+        "prior_credit": "Hasebe and Tsujie posed the question and proved the case of rooted tree posets. Aval, Djenabou, and McNamara restated the question as a conjecture in the strict setting and reported checking all tree posets with at most eleven elements.",
+        "revision": "a0b8fcf83e83cbce20ee1ac9fe28cbb528f057e6",
+        "sha256": "f14f3811a738092f23ae9a4011e66038d7501468e503d9ccc32f2e55dab8cdb0"
+      },
+      "state": "ready",
+      "target_digest": "a3d899b8b95495b261459a192a9a9af4f9ea87daf66fa1c3de6373e68fe1b49d"
     }
   }
 }
